@@ -191,4 +191,4 @@ Set `CHROMIUM_PATH` to use a system Chromium. Set `UI_SCREENSHOT_DIR` to choose 
 
 ## Provenance
 
-Original project: `jcrossbdn/fpp-after-hours`, MIT, upstream commit `5cd18ea8148a793623d81607a5360f4bb86d72be`. This edition retains the MIT license and PipeWire bridge approach. It uses its own amber/teal boombox icon in both FPP's local `icon.png` and the metadata icon URL. Radio control, dedicated MPD service, interface, presets, discovery and scheduling wrappers were reworked for this edition. It is independently maintained by `ravenridgelights-turtle`.
+Original project: `jcrossbdn/fpp-after-hours`, MIT, upstream commit `5cd18ea8148a793623d81607a5360f4bb86d72be`. This edition retains the MIT license and PipeWire bridge approach. It uses the Raven Ridge turtle with an illuminated radio receiver in both FPP's local `icon.png` and the metadata icon URL. Radio control, dedicated MPD service, interface, presets, discovery and scheduling wrappers were reworked for this edition. It is independently maintained by `ravenridgelights-turtle`.
