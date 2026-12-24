@@ -50,7 +50,19 @@ ok(preg_match('//u',Store::text(str_repeat('a',159).'🎄',160))===1,'metadata t
 ok(file_get_contents($store->dataDir.'/config.json')===$saved,'discovery preserves existing station and preset settings exactly');
 $info=json_decode(file_get_contents(__DIR__.'/../pluginInfo.json'),true);ok($info['repoName']==='After-Show-Hours-Radio' && $info['allowUpdates']===1 && $info['versions'][0]['branch']==='main' && $info['versions'][0]['sha']==='','FPP Update continues following the same unpinned main branch');
 $source=file_get_contents(__DIR__.'/../after-show-hours-radio.php');preg_match_all('/<option value="([^"]+)">(?:Radio Browser|181.FM|Internet-Radio.com|StreamURL|Halloweenradio)/',$source,$opts);ok(count(array_diff($opts[1],array_keys(Catalog::SOURCES)))===0 && count($opts[1])===count(Catalog::SOURCES),'source dropdown matches supported adapters');
-$hook=__DIR__.'/../scripts/fpp_upgrade.sh';exec('/bin/sh '.escapeshellarg($hook),$out,$code);ok($code===0 && is_executable($hook) && file_get_contents($store->dataDir.'/config.json')===$saved,'FPP upgrade hook preserves settings and completes without a restart');
+$hook=__DIR__.'/../scripts/fpp_upgrade.sh';
+$fppFixture=$store->runDir.'/fpp-fixture'; mkdir($fppFixture.'/scripts',0770,true);
+file_put_contents($fppFixture.'/scripts/common','setSetting() { printf "%s=%s\n" "$1" "$2" >> "$FPPDIR/restart-flag"; }'."\n");
+exec('FPPDIR='.escapeshellarg($fppFixture).' /bin/bash '.escapeshellarg($hook),$out,$code);
+ok($code===0 && is_executable($hook) && file_get_contents($store->dataDir.'/config.json')===$saved && trim(file_get_contents($fppFixture.'/restart-flag'))==='restartFlag=1','FPP upgrade preserves settings and requests operator-approved FPPD restart');
+$commands=json_decode(file_get_contents(__DIR__.'/../commands/descriptions.json'),true);
+$byName=array_column($commands,null,'name');
+foreach ($commands as $descriptor) {
+    if (strpos($descriptor['name'],'ShellWave Radio - ')!==0) continue;
+    $old=str_replace('ShellWave Radio - ','After Show Hours Radio - ',$descriptor['name']);
+    $legacy=$byName[$old] ?? []; $legacy['name']=$descriptor['name'];
+    ok($legacy===$descriptor,'Original FPP command remains registered: '.$old);
+}
 $_SERVER['SCRIPT_NAME']='/index.php';ob_start();include __DIR__.'/../content_menu.inc';$menu=ob_get_clean();ok(strpos($menu,'assets/status.js')!==false,'Status page gets plugin-owned playback display assets through the menu hook');
 $_SERVER['SCRIPT_NAME']='/plugins.php';ob_start();include __DIR__.'/../content_menu.inc';$menu=ob_get_clean();ok(strpos($menu,'assets/status.js')===false,'other FPP pages do not load the status display');
 echo "\n$count directory/update checks passed.\n";

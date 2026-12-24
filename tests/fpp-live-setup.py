@@ -21,7 +21,7 @@ header=struct.pack('<4sHBBHIIBBHHBBH',b'PSEQ',28,0,1,28,channels,240,50,0,0,0,1,
 (media/'sequences/shellwave-ci.fseq').write_bytes(header+bytes(channels*240))
 (media/'playlists/ShellWave-CI.json').write_text(json.dumps({
  'name':'ShellWave-CI','version':4,'leadIn':[],'leadOut':[],
- 'mainPlaylist':[{'type':'media','mediaFilename':'shellwave-ci.wav','enabled':1,'playOnce':0}]
+ 'mainPlaylist':[{'type':'media','mediaName':'shellwave-ci.wav','enabled':1,'playOnce':0}]
 }))
 # Start a real MPD with its production Unix socket, software mixer, no real audio output.
 # Hardware PipeWire routing is deliberately NOT represented as tested by this fixture.
