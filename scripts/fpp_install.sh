@@ -46,6 +46,6 @@ systemctl start after-show-hours-radio-monitor.timer
 # FPP discovers new script commands only when fppd starts. Show its normal
 # restart banner and let the operator choose when; never restart it here.
 setSetting restartFlag 1
-echo "After Show Hours Radio installed. No reboot is needed."
+echo "ShellWave Radio installed. No reboot is needed."
 echo "Use Restart FPPD when convenient to register the new FPP commands."
 echo "Stop the original After Hours plugin and remove its scheduled commands before using this radio."

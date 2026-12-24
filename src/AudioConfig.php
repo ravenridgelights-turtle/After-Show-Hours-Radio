@@ -19,6 +19,6 @@ final class AudioConfig
             "bind_to_address \"/run/after-show-hours-radio/mpd.sock\"\n".
             "log_level \"error\"\nauto_update \"no\"\nrestore_paused \"yes\"\n".
             "audio_buffer_size \"2048\"\nmax_playlist_length \"250\"\nzeroconf_enabled \"no\"\n".
-            "audio_output {\n type \"pulse\"\n name \"After Show Hours Radio\"\n server \"/run/after-show-hours-radio-pulse/pulse-native\"\n sink ".$q($sink)."\n mixer_type \"software\"\n format \"44100:16:2\"\n}\n";
+            "audio_output {\n type \"pulse\"\n name \"ShellWave Radio\"\n server \"/run/after-show-hours-radio-pulse/pulse-native\"\n sink ".$q($sink)."\n mixer_type \"software\"\n format \"44100:16:2\"\n}\n";
     }
 }

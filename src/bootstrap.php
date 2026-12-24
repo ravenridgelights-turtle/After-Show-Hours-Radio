@@ -25,8 +25,8 @@ function store()
 }
 function showBusy()
 {
-    $context=stream_context_create(['http'=>['timeout'=>0.8,'ignore_errors'=>true]]);
-    $raw=@file_get_contents('http://127.0.0.1:32322/fppd/status',false,$context,0,131072);
+    $context=stream_context_create(['http'=>['timeout'=>0.8,'ignore_errors'=>false,'follow_location'=>0]]);
+    $raw=@file_get_contents('http://127.0.0.1/api/system/status',false,$context,0,131072);
     $status=$raw ? json_decode($raw,true) : null;
     return FppStatus::audioBusy($status);
 }

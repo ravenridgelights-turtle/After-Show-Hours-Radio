@@ -4,9 +4,9 @@
     if(document.getElementById('ash-status-radio') || typeof window.OnSystemStatusChange!=='function' || typeof window.AfterShowRadioStatus?.audioBusy!=='function')return;
     const anchor=document.querySelector('#playerStatusTop .playerStatusRow');if(!anchor)return;
     const element=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
-    const panel=element('section');panel.id='ash-status-radio';panel.hidden=true;panel.setAttribute('aria-label','After Show Hours Radio playback');
+    const panel=element('section');panel.id='ash-status-radio';panel.hidden=true;panel.setAttribute('aria-label','ShellWave Radio playback');
     const heading=element('div',undefined,'ash-status-heading');
-    const live=element('span','● After Show Hours Radio · Playing','ash-status-live');
+    const live=element('span','● ShellWave Radio · Playing','ash-status-live');
     const link=element('a','Radio controls');link.href='plugin.php?plugin=After-Show-Hours-Radio&page=after-show-hours-radio.php';heading.append(live,link);
     const body=element('div',undefined,'ash-status-body'),copy=element('div',undefined,'ash-status-copy');
     const station=element('div',undefined,'ash-status-station'),track=element('p',undefined,'ash-status-track'),extra=element('div',undefined,'ash-status-extra');copy.append(station,track,extra);

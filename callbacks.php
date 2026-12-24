@@ -21,6 +21,6 @@ try {
         return $radio->stopForMedia();
     });
 } catch (Throwable $e) {
-    error_log('After Show Hours Radio media callback: '.$e->getMessage());
+    error_log('ShellWave Radio media callback: '.$e->getMessage());
     exit(1);
 }

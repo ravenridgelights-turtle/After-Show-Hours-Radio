@@ -1,5 +1,12 @@
 # Changes
 
+## 1.3.0 — December 24, 2026
+
+- New ShellWave Radio name and Raven Ridge turtle logo. Keep the existing repository, plugin ID, paths, services and scheduled command names.
+- Add ShellWave command aliases; previously saved After Show Hours Radio commands remain valid.
+- Use the public FPP system status API, protect cache clearing with POST, and request a normal FPPD restart banner after update to register aliases.
+- Prepare the official catalog listing and add actual user screenshots to the documentation.
+
 ## 1.2.4 — November 25, 2026
 
 - Fix the automatic radio-to-show handoff by registering FPP's native media callback. Nonempty media-open notifications stop protected radio before normal playlist music/video opens, independently of browser visibility, the once-a-minute monitor and its startup grace.

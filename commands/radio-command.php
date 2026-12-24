@@ -15,6 +15,6 @@ try {
     }
     echo json_encode($result,JSON_UNESCAPED_SLASHES)."\n";
 } catch (Throwable $e) {
-    error_log('After Show Hours Radio command failed: '.$e->getMessage());
+    error_log('ShellWave Radio command failed: '.$e->getMessage());
     fwrite(STDERR,$e->getMessage()."\n");exit(1);
 }

@@ -20,6 +20,7 @@ function getEndpointsAfterShowHoursRadio()
 function ashradio_input()
 {
     // State changes require same-origin JSON POST; there are no mutating GETs.
+    if (($_SERVER['REQUEST_METHOD'] ?? '')!=='POST') throw new InvalidArgumentException('Send radio changes via POST.');
     $origin=$_SERVER['HTTP_ORIGIN'] ?? '';
     if ($origin && strcasecmp(parse_url($origin,PHP_URL_HOST) ?? '',explode(':',$_SERVER['HTTP_HOST'] ?? '')[0])!==0) throw new InvalidArgumentException('Cross-site radio request rejected.');
     if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')==='cross-site') throw new InvalidArgumentException('Cross-site radio request rejected.');

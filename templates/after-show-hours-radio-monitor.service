@@ -1,5 +1,5 @@
 [Unit]
-Description=After Show Hours Radio health and sleep timer check
+Description=ShellWave Radio health and sleep timer check
 After=after-show-hours-radio.service
 
 [Service]

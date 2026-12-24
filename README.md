@@ -1,10 +1,26 @@
-# After Show Hours Radio
+# ShellWave Radio
 
-<img src="after-show-radio-icon.png" width="96" height="96" alt="After Show Hours Radio boombox icon">
+<img src="docs/shellwave-logo.webp" width="192" alt="ShellWave Radio — Raven Ridge turtle operating an illuminated radio receiver">
 
-An internet radio for **Falcon Player (FPP) 10.4**. Based on Jason Cross's [fpp-after-hours](https://github.com/jcrossbdn/fpp-after-hours), with a new radio interface, station controls and discovery. Original MIT license and copyright are retained in [LICENSE](LICENSE).
+An internet radio for **Falcon Player (FPP) 10.4–10.x**. Based on Jason Cross's [fpp-after-hours](https://github.com/jcrossbdn/fpp-after-hours), with a new radio interface, station controls and discovery. Original MIT license and copyright are retained in [LICENSE](LICENSE).
 
-**[Latest release: install and usage instructions](https://github.com/ravenridgelights-turtle/After-Show-Hours-Radio/releases/latest)** · [Version 1.2.4 guide](docs/releases/v1.2.4.md) · [Changes](CHANGELOG.md)
+**[Latest release: install and usage instructions](https://github.com/ravenridgelights-turtle/After-Show-Hours-Radio/releases/latest)** · [Version 1.3.0 guide](docs/releases/v1.3.0.md) · [Changes](CHANGELOG.md)
+
+**Previously After Show Hours Radio.** Same plugin, new identity. Existing installation URL, stations, presets, schedules, data and service paths are unchanged.
+
+## See the difference
+
+Screenshots from a real FPP installation before the ShellWave rebrand. The layout and controls shown are retained; controller host and network details have been cropped from the Status and discovery screenshots.
+
+| Radio player | Named preset pages |
+| --- | --- |
+| ![Live radio player and volume](docs/screenshots/radio-player.webp) | ![Twelve-button preset banks](docs/screenshots/preset-pages.webp) |
+| **Saved stations and favorites** | **Station discovery** |
+| ![Station library and controls](docs/screenshots/saved-stations.webp) | ![Radio directory source selection](docs/screenshots/station-discovery.webp) |
+| **FPP Status integration** | **Settings and scheduling** |
+| ![Compact radio player on FPP Status](docs/screenshots/fpp-status.webp) | ![Show protection and playlist commands](docs/screenshots/settings-schedules.webp) |
+
+Open any screenshot to view it at full size.
 
 ## Install in FPP
 
@@ -20,17 +36,15 @@ Repository URL (also accepted by FPP 10.4):
 https://github.com/ravenridgelights-turtle/After-Show-Hours-Radio
 ```
 
-If the URL field is hidden, switch FPP's UI level to Developer. You can return to your usual UI level afterward. Open **Content Setup → After Show Hours Radio** after installing.
+If the URL field is hidden, switch FPP's UI level to Developer. You can return to your usual UI level afterward. Open **Content Setup → ShellWave Radio** after installing.
 
 **No controller reboot is requested.** The installer starts only this plugin's services. FPP will show its normal **Restart FPPD** banner to register the new FPP commands; use it once when your show is idle. The installer never restarts FPPD or FPP's audio stack itself.
 
 ### Updating an existing installation
 
-Use **Plugin Manager → Check for Updates → Update** on **After Show Hours Radio**, then refresh the plugin page. Keep the same installation URL. The plugin follows the existing `main` branch without a commit pin.
+Use **Plugin Manager → Check for Updates → Update** on the existing installation. Do not uninstall. It will display as **ShellWave Radio** after refresh. The original URL and plugin ID remain unchanged.
 
-**Version 1.2.4** fixes the automatic handoff from radio/static animation to a musical show. FPP's native media-open callback stops protected radio before playlist music/video opens, without waiting for a monitor tick, startup grace or browser. Silent `.fseq` playback remains allowed. The radio page shows **RADIO 1.2.4**. FPP 10.4 Plugin Manager loads the callback as it reloads the updated plugin; the normal Update requires no reboot or FPPD restart.
-
-This update's `fpp_upgrade.sh` runs after FPP pulls the code; it does not restart audio services, restart FPPD, request a reboot, change FPP files, or write your station/preset settings. FPP may display its normal disclosure review for the directory hosts when updating from an older version. No reinstall is needed. Each new version's GitHub release includes the same install link and a step-by-step use guide, published after automated checks pass.
+Version 1.3.0 adds brand-new command names such as `ShellWave Radio - Start` while keeping all five legacy `After Show Hours Radio - …` names registered as aliases. Existing playlists and scheduler entries do not need to be rewritten. After updating, FPP's normal restart banner registers the new commands; restart **FPPD** only when the show is idle. No controller reboot or automatic audio-service restart is requested. The update preserves station and preset settings.
 
 ### Moving from the original After Hours plugin
 
@@ -63,21 +77,21 @@ MPD handles normal HTTP(S) MP3, AAC and Ogg streams according to the decoders in
 
 ## FPP commands and scheduling
 
-After restarting FPPD once, these commands appear in FPP's command picker:
+After restarting FPPD once, these commands appear in FPP's command picker. Identically named legacy commands with the prefix `After Show Hours Radio - …` continue to work.
 
 | Command | Purpose |
 |---|---|
-| `After Show Hours Radio - Start` | Resume the last enabled station, or the first enabled station |
-| `After Show Hours Radio - Stop` | Stop radio and cancel pending Seek/recovery |
-| `After Show Hours Radio - Play Preset` | Preset number **1–12**, followed by optional preset **page name** |
-| `After Show Hours Radio - Next Station` | Tune the next enabled station |
-| `After Show Hours Radio - Previous Station` | Tune the previous enabled station |
+| `ShellWave Radio - Start` | Resume the last enabled station, or the first enabled station |
+| `ShellWave Radio - Stop` | Stop radio and cancel pending Seek/recovery |
+| `ShellWave Radio - Play Preset` | Preset number **1–12**, followed by optional preset **page name** |
+| `ShellWave Radio - Next Station` | Tune the next enabled station |
+| `ShellWave Radio - Previous Station` | Tune the previous enabled station |
 
 **Recommended show playlist:**
 
-1. **Lead In:** add `FPP Command → After Show Hours Radio - Stop`.
+1. **Lead In:** add `FPP Command → ShellWave Radio - Stop`.
 2. Add a **1-second Pause** immediately after Stop.
-3. **Lead Out:** add `After Show Hours Radio - Start`, or `Play Preset` with e.g. `3` and `Christmas`.
+3. **Lead Out:** add `ShellWave Radio - Start`, or `Play Preset` with e.g. `3` and `Christmas`.
 4. Schedule your playlist normally. The same commands can be run directly from FPP Scheduler.
 
 The page name is matched without regard to capitalization; page IDs are also accepted. A blank page argument uses the selected page. The page name in a schedule must be updated if you rename that page. Commands do not silently stop an active show; explicit scheduled Start/Play Preset commands are trusted so they can run in a playlist's lead-out before FPP becomes idle.
@@ -152,7 +166,7 @@ Uninstall removes this edition's services/config/runtime paths and its own data 
 
 ## Validation and limits
 
-This release targets **FPP 10.4 only** in its compatibility metadata (through 10.x). It was checked against FPP's `10.4` source tag, including its plugin metadata, command loader, API endpoint registration, PipeWire runtime, and sink names. Hardware audio routing and installation still need a first test on an actual Pi/BeagleBone running FPP 10.4; the development environment is not a running FPP controller.
+ShellWave targets FPP 10.4 through 10.x, with a private MPD Unix socket and FPP's documented system status API. The current public-catalog testing status and hardware limitations are tracked in [the release validation checklist](docs/catalog-checklist.md).
 
 Run deterministic control tests with PHP CLI, PHP XML/cURL, and Python 3:
 

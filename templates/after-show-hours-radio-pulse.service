@@ -18,7 +18,7 @@
 # any other instance.
 
 [Unit]
-Description=After Show Hours Radio - PulseAudio socket for MPD on FPP's PipeWire graph
+Description=ShellWave Radio - PulseAudio socket for MPD on FPP's PipeWire graph
 Documentation=https://github.com/ravenridgelights-turtle/After-Show-Hours-Radio
 # Follow FPP's PipeWire daemon: started with it (WantedBy below), stopped with
 # it, and never started on its own - FPP brings its audio stack up on demand

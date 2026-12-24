@@ -1,0 +1,67 @@
+name: Real FPP radio compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/shellwave-catalog']
+permissions:
+  contents: read
+jobs:
+  fpp:
+    name: FPP ${{ matrix.image }} real radio integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: '10.6'
+            source: ''
+          - image: 'latest'
+            source: '51a363c604c1aebefe890a942cf7af179601a04d'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare official FPP development image
+        env:
+          IMAGE: falconchristmas/fpp:${{ matrix.image }}
+          FPP_SOURCE: ${{ matrix.source }}
+        run: |
+          cat > "$RUNNER_TEMP/Dockerfile" <<EOF
+          FROM ${IMAGE}
+          RUN apt-get update && apt-get install -y --no-install-recommends mpd php-curl php-xml python3 && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker build --pull -t shellwave-ci -f "$RUNNER_TEMP/Dockerfile" "$RUNNER_TEMP"
+          if [ -n "$FPP_SOURCE" ]; then
+            docker run --name shellwave-nightly-build -e FPP_SOURCE --entrypoint /bin/bash shellwave-ci -ec '
+              cd /opt/fpp
+              if ! git cat-file -e "$FPP_SOURCE^{commit}"; then git fetch --depth 1 origin "$FPP_SOURCE"; fi
+              git checkout --detach "$FPP_SOURCE"
+              test "$(git rev-parse HEAD)" = "$FPP_SOURCE"
+              make -C src -j2
+            '
+            docker commit shellwave-nightly-build shellwave-ci
+            docker rm -v shellwave-nightly-build
+          fi
+      - name: Run isolated FPP and MPD
+        run: |
+          docker run -d --name shellwave-fpp --network bridge -e SHELLWAVE_CI=1 \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/shellwave,readonly" \
+            --entrypoint /bin/bash shellwave-ci -ec '
+              test -e /.dockerenv
+              git -C /opt/fpp rev-parse HEAD
+              /usr/bin/python3 /shellwave/tests/fpp-live-setup.py
+              install -d -o fpp -g fpp -m 0770 /run/after-show-hours-radio
+              chown -R fpp:fpp /home/fpp/media
+              runuser -u fpp -- /usr/bin/python3 -m http.server 19087 --bind 127.0.0.1 --directory /home/fpp/media/music >/tmp/radio-http.log 2>&1 &
+              runuser -u fpp -- /usr/bin/mpd --no-daemon /tmp/shellwave-ci-mpd.conf >/tmp/radio-mpd.log 2>&1 &
+              exec /opt/fpp/Docker/runDocker.sh
+            '
+      - name: Check real API, scheduled aliases, silent sequence and media handoff
+        run: docker exec -u fpp shellwave-fpp /usr/bin/python3 /shellwave/tests/fpp-live-smoke.py
+      - name: Collect diagnostics
+        if: always()
+        run: |
+          docker logs --tail 300 shellwave-fpp || true
+          docker exec shellwave-fpp sh -c 'git -C /opt/fpp rev-parse HEAD; tail -100 /home/fpp/media/logs/fppd.log; cat /tmp/radio-mpd.log /tmp/radio-http.log' || true
+      - name: Remove temporary FPP
+        if: always()
+        run: docker rm -f -v shellwave-fpp shellwave-nightly-build || true

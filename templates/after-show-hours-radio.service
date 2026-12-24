@@ -1,5 +1,5 @@
 [Unit]
-Description=After Show Hours Radio player
+Description=ShellWave Radio player
 After=network.target after-show-hours-radio-pulse.service
 
 [Service]

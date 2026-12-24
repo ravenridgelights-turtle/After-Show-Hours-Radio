@@ -1,7 +1,7 @@
 <?php
-$pages = ['name'=>'After Show Hours Radio','type'=>'content','page'=>'after-show-hours-radio.php'];
+$pages = ['name'=>'ShellWave Radio','type'=>'content','page'=>'after-show-hours-radio.php'];
 ?>
-<li><a href="plugin.php?plugin=After-Show-Hours-Radio&amp;page=after-show-hours-radio.php">After Show Hours Radio</a></li>
+<li><a href="plugin.php?plugin=After-Show-Hours-Radio&amp;page=after-show-hours-radio.php">ShellWave Radio</a></li>
 <?php
 // FPP's normal plugin menu include is loaded on Status as well. Load only our
 // own display assets there; no FPP file or global status value is changed.

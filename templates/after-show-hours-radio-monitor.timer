@@ -1,5 +1,5 @@
 [Unit]
-Description=Check After Show Hours Radio once a minute
+Description=Check ShellWave Radio once a minute
 
 [Timer]
 OnBootSec=90

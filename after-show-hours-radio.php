@@ -8,7 +8,7 @@ $ashRadioStyleRef = substr(hash_file('sha256', __DIR__.'/assets/radio-app.css'),
 <script defer src="plugin.php?plugin=After-Show-Hours-Radio&amp;file=assets/radio-app.js&amp;nopage=1&amp;ref=<?= $ashRadioScriptRef ?>"></script>
 <div id="ash-radio" data-api="/api/plugin/After-Show-Hours-Radio/">
   <header class="ash-heading">
-    <div><p class="ash-eyebrow">FPP 10.4 · RADIO 1.2.4</p><h1>After Show Hours <span>Radio</span></h1></div>
+    <div><p class="ash-eyebrow">FPP 10.4+ · RADIO 1.3.0</p><h1>ShellWave <span>Radio</span></h1></div>
     <span class="ash-chip" id="ash-service">Connecting</span>
   </header>
   <div id="ash-notice" role="status" aria-live="polite" hidden></div>
@@ -92,7 +92,7 @@ $ashRadioStyleRef = substr(hash_file('sha256', __DIR__.'/assets/radio-app.css'),
         <button type="submit" class="ash-primary">Save preferences</button>
       </form><h3>Backup &amp; restore</h3><p>Export your stations and every named preset page before uninstalling. Import merges your backup and skips duplicate stream URLs.</p><div class="ash-toolbar"><button type="button" id="ash-export">Export backup</button><label class="ash-file-button">Import backup<input id="ash-import" type="file" accept=".json,application/json"></label><button type="button" id="ash-clear-cache">Clear directory cache</button></div></div>
       <div class="ash-instructions"><h2>Let FPP run the radio</h2>
-        <ol><li>After installing, use FPP's <strong>Restart FPPD</strong> banner when your show is idle. This registers the commands. <strong>No controller reboot is needed.</strong></li><li>In your show playlist's <strong>Lead In</strong>, add an <strong>FPP Command → After Show Hours Radio - Stop</strong>.</li><li>Add a <strong>1-second Pause</strong> immediately after Stop.</li><li>In <strong>Lead Out</strong>, add <strong>After Show Hours Radio - Start</strong>, or <strong>Play Preset</strong> with a preset number and page name.</li><li>Schedule the playlist normally. You can also schedule these commands directly in FPP Scheduler.</li></ol>
+        <ol><li>After installing, use FPP's <strong>Restart FPPD</strong> banner when your show is idle. This registers the commands. Existing After Show Hours Radio commands remain supported. <strong>No controller reboot is needed.</strong></li><li>In your show playlist's <strong>Lead In</strong>, add an <strong>FPP Command → ShellWave Radio - Stop</strong>.</li><li>Add a <strong>1-second Pause</strong> immediately after Stop.</li><li>In <strong>Lead Out</strong>, add <strong>ShellWave Radio - Start</strong>, or <strong>Play Preset</strong> with a preset number and page name.</li><li>Schedule the playlist normally. You can also schedule these commands directly in FPP Scheduler.</li></ol>
         <p>Example: <strong>Play Preset → 3 → Christmas</strong> selects preset 3 on your Christmas page, even if you were viewing Halloween.</p>
         <p>Next Station and Previous Station are also available as FPP commands. Explicit FPP Start and Preset commands are allowed during lead-out while FPP still reports a running playlist.</p>
         <h3>Radio with a static animation</h3><p>Start a lights-only .fseq, then press Play or a preset here. You can also add the radio Start or Play Preset command at the beginning of a static-only playlist. An explicit radio Stop command always stops radio, so keep it for musical shows rather than a static-only playlist.</p>

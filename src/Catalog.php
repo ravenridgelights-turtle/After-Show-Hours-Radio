@@ -169,6 +169,8 @@ final class Catalog
     }
     public function clearCache()
     {
+        // Web requests must pass the JSON POST/origin checks in api.php.
+        if (PHP_SAPI!=='cli' && ($_SERVER['REQUEST_METHOD'] ?? '')!=='POST') throw new \RuntimeException('Use POST to clear the directory cache.');
         return $this->store->lock('directory',function() {
             foreach (['catalog-*.json','detail-*.json'] as $pattern) foreach (glob($this->store->dataDir.'/'.$pattern) as $file) unlink($file);
             // Keep backoff markers so Clear cache cannot bypass provider limits.

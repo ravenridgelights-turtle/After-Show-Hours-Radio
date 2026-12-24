@@ -24,6 +24,8 @@ final class Store
     }
     public static function write($file, $value)
     {
+        // Internal persistence may run from a scheduled CLI command or a JSON POST, never GET.
+        if (PHP_SAPI!=='cli' && ($_SERVER['REQUEST_METHOD'] ?? '')!=='POST') throw new \RuntimeException('Use POST to change radio settings.');
         $json = json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
         $tmp = tempnam(dirname($file), '.radio-');
         if ($tmp === false) throw new \RuntimeException('Could not create radio settings file.');

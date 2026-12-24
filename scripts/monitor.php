@@ -10,4 +10,4 @@ try { \AfterShow\store()->lock('monitor',function() {
     }
     \AfterShow\radio()->monitor();
 },0); }
-catch (Throwable $e) { error_log('After Show Hours Radio monitor: '.$e->getMessage()); }
+catch (Throwable $e) { error_log('ShellWave Radio monitor: '.$e->getMessage()); }

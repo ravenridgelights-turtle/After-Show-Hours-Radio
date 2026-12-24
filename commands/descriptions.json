@@ -1,5 +1,47 @@
 [
   {
+    "name": "ShellWave Radio - Start",
+    "script": "start.sh",
+    "args": []
+  },
+  {
+    "name": "ShellWave Radio - Stop",
+    "script": "stop.sh",
+    "args": []
+  },
+  {
+    "name": "ShellWave Radio - Next Station",
+    "script": "next.sh",
+    "args": []
+  },
+  {
+    "name": "ShellWave Radio - Previous Station",
+    "script": "previous.sh",
+    "args": []
+  },
+  {
+    "name": "ShellWave Radio - Play Preset",
+    "script": "preset.sh",
+    "args": [
+      {
+        "name": "preset",
+        "type": "int",
+        "description": "Preset number (1-12)",
+        "min": 1,
+        "max": 12,
+        "default": 1
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "description": "Preset page name (blank = selected page)",
+        "optional": true,
+        "default": "",
+        "tip": "For example Christmas or Halloween. Rename pages on the radio screen."
+      }
+    ]
+  },
+  {
     "name": "After Show Hours Radio - Start",
     "script": "start.sh",
     "args": []
